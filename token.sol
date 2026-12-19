@@ -51,6 +51,7 @@ contract CustomToken is ERC20, Ownable {
      // Function to burn tokens from a specific address
     // Any user can burn their own tokens, provided they are registered and have enough balance
     function burnTokens(address from, uint256 amount) public {
+        require(from == _msgSender(), "Caller must be token holder");
         require(users[from].isRegistered, "User is not registered");
         require(amount <= balanceOf(from), "Insufficient balance to burn");
 
@@ -59,6 +60,7 @@ contract CustomToken is ERC20, Ownable {
      // Function to transfer tokens from one user to another
     // Both sender and receiver must be registered, and sender must have enough balance
     function transferTokens(address from, address to, uint256 amount) public {
+        require(from == _msgSender(), "Caller must be token holder");
         require(users[from].isRegistered, "Sender is not registered");
         require(users[to].isRegistered, "Receiver is not registered");
         require(amount <= balanceOf(from), "Insufficient balance to transfer");
